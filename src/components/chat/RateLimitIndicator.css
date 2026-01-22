@@ -1,0 +1,36 @@
+.rate-limit-indicator {
+    padding: var(--spacing-md);
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+}
+
+.rate-limit-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    direction: rtl;
+}
+
+.rate-limit-bar {
+    height: 6px;
+    background-color: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.rate-limit-progress {
+    height: 100%;
+    background-color: var(--accent);
+    transition: width var(--transition-normal);
+}
+
+.rate-limit-indicator.low .rate-limit-text {
+    color: #ef4444;
+}
+
+.rate-limit-indicator.low .rate-limit-progress {
+    background-color: #ef4444;
+}

@@ -1,0 +1,45 @@
+.chat-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-primary);
+}
+
+.chat-layout {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+.chat-sidebar {
+    width: 300px;
+    transition: transform var(--transition-normal);
+    flex-shrink: 0;
+}
+
+.chat-sidebar.closed {
+    transform: translateX(100%);
+    width: 0;
+}
+
+.chat-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .chat-sidebar {
+        position: fixed;
+        top: 64px;
+        right: 0;
+        bottom: 0;
+        z-index: 100;
+        box-shadow: -4px 0 8px var(--shadow);
+    }
+
+    .chat-sidebar.closed {
+        transform: translateX(100%);
+    }
+}

@@ -1,0 +1,52 @@
+.message-input-container {
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background-color: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+}
+
+.message-input {
+    flex: 1;
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    font-size: var(--text-base);
+    font-family: inherit;
+    resize: none;
+    min-height: 44px;
+    max-height: 120px;
+    overflow-y: auto;
+    transition: border-color var(--transition-fast);
+    direction: rtl;
+    text-align: right;
+}
+
+.message-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.message-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.message-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.send-button {
+    min-width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    padding: 0;
+}
+
+@media (max-width: 768px) {
+    .message-input-container {
+        padding: var(--spacing-sm);
+    }
+}
