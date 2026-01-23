@@ -72,13 +72,15 @@ export const ConversationList = () => {
                         >
                             <div className="conversation-info">
                                 <h4 className="conversation-title">{conversation.title}</h4>
-                                <p className="conversation-preview">
-                                    {conversation.messages?.[0]?.content?.substring(0, 50) || 'محادثة جديدة'}
+                                <p className="conversation-meta">
+                                    {conversation._count?.messages || 0} رسالة
+                                    {conversation.updatedAt && ` • ${new Date(conversation.updatedAt).toLocaleDateString('ar-SA', { month: 'short', day: 'numeric' })}`}
                                 </p>
                             </div>
                             <button
                                 className="delete-conversation-btn"
                                 onClick={(e) => handleDeleteConversation(e, conversation.id)}
+                                title="حذف المحادثة"
                             >
                                 <FaTrash />
                             </button>

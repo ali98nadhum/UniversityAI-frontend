@@ -7,6 +7,10 @@
     padding: var(--spacing-lg);
 }
 
+.colge-name{
+    color: #870115;
+}
+
 .landing-container {
     max-width: 900px;
     width: 100%;

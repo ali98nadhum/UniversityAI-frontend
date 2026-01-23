@@ -13,8 +13,10 @@
 
 .chat-sidebar {
     width: 300px;
-    transition: transform var(--transition-normal);
+    transition: transform var(--transition-normal), width var(--transition-normal);
     flex-shrink: 0;
+    overflow: hidden;
+    border-left: 1px solid var(--border-color);
 }
 
 .chat-sidebar.closed {

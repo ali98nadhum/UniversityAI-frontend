@@ -51,7 +51,7 @@ export const LoginPage = () => {
         <div className="auth-page">
             <div className="auth-container">
                 <div className="auth-header">
-                    <img src="/logo.svg" alt="University Logo" className="auth-logo" />
+                    <img src="/logo.png" alt="University Logo" className="auth-logo" />
                     <h1 className="auth-title">تسجيل دخول الطلاب</h1>
                     <p className="auth-subtitle">سجل دخولك باستخدام رقم الجامعة وكلمة المرور</p>
                 </div>

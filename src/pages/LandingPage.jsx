@@ -19,9 +19,9 @@ export const LandingPage = () => {
                     <div className="logo-container">
                         <img src="/logo.png" alt="University Logo" className="university-logo" />
                     </div>
-                    <h1 className="landing-title">مرحباً بك في مساعد الجامعة الذكي</h1>
+                    <h1 className="landing-title">مرحباً بك في مساعد جامعه <span className='colge-name'>التراث</span> الذكي</h1>
                     <p className="landing-subtitle">
-                        احصل على إجابات فورية لجميع استفساراتك الأكاديمية
+                       بوابت نحو العالميه
                     </p>
                 </div>
 

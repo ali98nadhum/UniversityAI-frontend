@@ -62,7 +62,7 @@ export const RegisterPage = () => {
         <div className="auth-page">
             <div className="auth-container">
                 <div className="auth-header">
-                    <img src="/logo.svg" alt="University Logo" className="auth-logo" />
+                    <img src="/logo.png" alt="University Logo" className="auth-logo" />
                     <h1 className="auth-title">إنشاء حساب جديد</h1>
                     <p className="auth-subtitle">املأ البيانات التالية لإنشاء حساب طالب</p>
                 </div>
@@ -88,14 +88,25 @@ export const RegisterPage = () => {
                         error={errors.name}
                     />
 
-                    <Input
-                        label="القسم"
-                        name="department"
-                        type="text"
-                        placeholder="مثال: علوم الحاسوب"
-                        value={formData.department}
-                        onChange={handleChange}
-                    />
+                    <div className="form-group">
+                        <label className="form-label">القسم</label>
+                        <select
+                            name="department"
+                            className="input-field"
+                            value={formData.department}
+                            onChange={handleChange}
+                            style={{ width: '100%', height: '42px', padding: '0 12px' }}
+                        >
+                            <option value="">اختر القسم</option>
+                            <option value="الصيدلة">الصيدلة</option>
+                            <option value="القانون">القانون</option>
+                            <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+                            <option value="علوم الحاسوب">علوم الحاسوب</option>
+                            <option value="علوم الأدلة الجنائية">علوم الأدلة الجنائية</option>
+                            <option value="الأمن السيبراني">الأمن السيبراني</option>
+                            <option value="هندسة تقنيات الحاسوب">هندسة تقنيات الحاسوب</option>
+                        </select>
+                    </div>
 
                     <Input
                         label="المرحلة"

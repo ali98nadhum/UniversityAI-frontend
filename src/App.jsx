@@ -8,6 +8,7 @@ import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ChatPage } from './pages/ChatPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { GoogleCallbackPage } from './pages/GoogleCallbackPage';
 import './styles/globals.css';
 
 // Protected Route Component
@@ -41,6 +42,7 @@ function App() {
         <Route path="/" element={<PublicRoute><LandingPage /></PublicRoute>} />
         <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
         <Route path="/register" element={<PublicRoute><RegisterPage /></PublicRoute>} />
+        <Route path="/auth/google/callback" element={<GoogleCallbackPage />} />
 
         {/* Protected Routes */}
         <Route path="/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
