@@ -1,52 +1,103 @@
+/* Wrapper to position the floating bar */
 .message-input-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    /* Will be offset by sidebar in page layout if needed, but here we center content */
+    right: 0;
+    padding: var(--spacing-lg);
+    background: linear-gradient(to top, var(--bg-primary) 80%, transparent);
+    /* Fade out top edge */
     display: flex;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-md);
-    background-color: var(--bg-primary);
-    border-top: 1px solid var(--border-color);
+    justify-content: center;
+    z-index: 10;
+}
+
+/* Sidebar Open Adjustment (needs to be handled by parent or context, 
+   but for now we assume ChatPage handles layout. 
+   Verify if .chat-main covers the full width. 
+   If .chat-main is the parent, position: absolute inside it works best.) 
+*/
+
+.message-input-wrapper {
+    width: 100%;
+    max-width: 48rem;
+    position: relative;
+    display: flex;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding: var(--spacing-sm);
+    transition: box-shadow var(--transition-normal);
+}
+
+.message-input-wrapper:focus-within {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-color: var(--border-color);
+    /* Keep subtle or change to accent */
 }
 
 .message-input {
     flex: 1;
     padding: var(--spacing-md);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    background-color: var(--input-bg);
+    background: transparent;
+    border: none;
     color: var(--text-primary);
     font-size: var(--text-base);
     font-family: inherit;
     resize: none;
-    min-height: 44px;
-    max-height: 120px;
+    min-height: 24px;
+    max-height: 200px;
     overflow-y: auto;
-    transition: border-color var(--transition-fast);
     direction: rtl;
     text-align: right;
-}
-
-.message-input:focus {
     outline: none;
-    border-color: var(--accent);
 }
 
 .message-input::placeholder {
     color: var(--text-secondary);
 }
 
-.message-input:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+.send-button {
+    background-color: var(--accent);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    /* Squircle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    align-self: flex-end;
+    /* Align to bottom for multiline input */
+    margin-bottom: 4px;
+    margin-left: 4px;
 }
 
-.send-button {
-    min-width: 44px;
-    height: 44px;
-    border-radius: var(--radius-full);
-    padding: 0;
+.send-button:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+.send-button:disabled {
+    background-color: transparent;
+    color: var(--text-secondary);
+    cursor: default;
 }
 
 @media (max-width: 768px) {
     .message-input-container {
-        padding: var(--spacing-sm);
+        padding: var(--spacing-md);
+        background: var(--bg-primary);
+        /* Solid back on mobile to avoid overlap mess */
+        border-top: 1px solid var(--border-color);
+    }
+
+    .message-input-wrapper {
+        box-shadow: none;
+        background-color: var(--bg-secondary);
     }
 }

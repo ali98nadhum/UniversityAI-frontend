@@ -11,7 +11,7 @@ export const useAuthStore = create(
             isAuthenticated: false,
             isLoading: false,
             error: null,
-            
+
 
             // Login student
             loginStudent: async (credentials) => {
@@ -69,7 +69,9 @@ export const useAuthStore = create(
 
             // Update user data
             updateUser: (userData) => {
-                set({ user: userData });
+                set((state) => ({
+                    user: { ...state.user, ...userData }
+                }));
             },
 
             // Logout

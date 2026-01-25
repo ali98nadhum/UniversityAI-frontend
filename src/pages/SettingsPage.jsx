@@ -124,6 +124,44 @@ export const SettingsPage = () => {
                         </div>
                     </section>
 
+                    {/* Chat Color Settings */}
+                    <section className="settings-section">
+                        <h2 className="section-title">لون المحادثة</h2>
+                        <div className="color-settings-container">
+                            <p className="settings-description">اختر اللون الذي يميز رسائلك في المحادثة</p>
+
+                            <div className="color-options">
+                                {[
+                                    '#10a37f', // Green (Default)
+                                    '#3b82f6', // Blue
+                                    '#8b5cf6', // Purple
+                                    '#ef4444', // Red
+                                    '#f59e0b', // Orange
+                                    '#ec4899', // Pink
+                                ].map((color) => (
+                                    <button
+                                        key={color}
+                                        className={`color-option ${useThemeStore.getState().userBubbleColor === color ? 'active' : ''}`}
+                                        style={{ backgroundColor: color }}
+                                        onClick={() => useThemeStore.getState().setUserBubbleColor(color)}
+                                        aria-label={`Select color ${color}`}
+                                    />
+                                ))}
+
+                                <div className="custom-color-picker">
+                                    <input
+                                        type="color"
+                                        value={useThemeStore.getState().userBubbleColor || '#10a37f'}
+                                        onChange={(e) => useThemeStore.getState().setUserBubbleColor(e.target.value)}
+                                        className="color-input"
+                                        title="اختر لوناً مخصصاً"
+                                    />
+                                    <span className="color-picker-label">مخصص</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                     {/* Avatar Settings */}
                     <section className="settings-section">
                         <h2 className="section-title">الصورة الشخصية</h2>

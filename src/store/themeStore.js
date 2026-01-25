@@ -6,6 +6,7 @@ export const useThemeStore = create(
     persist(
         (set) => ({
             theme: THEME_MODES.DARK,
+            userBubbleColor: '#10a37f',
 
             // Toggle theme
             toggleTheme: () => {
@@ -17,6 +18,11 @@ export const useThemeStore = create(
             // Set specific theme
             setTheme: (theme) => {
                 set({ theme });
+            },
+
+            // Set user bubble color
+            setUserBubbleColor: (color) => {
+                set({ userBubbleColor: color });
             },
 
             // Initialize theme from system preference
@@ -31,6 +37,10 @@ export const useThemeStore = create(
         }),
         {
             name: STORAGE_KEYS.THEME,
+            partialize: (state) => ({
+                theme: state.theme,
+                userBubbleColor: state.userBubbleColor
+            }),
         }
     )
 );

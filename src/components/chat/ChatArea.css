@@ -1,8 +1,28 @@
 .chat-area {
     flex: 1;
     overflow-y: auto;
-    padding: var(--spacing-lg);
+    padding: 0;
+    /* Reset padding, handled by container */
     background-color: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+}
+
+.messages-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    /* More breathing room between messages */
+
+    /* Centering Magic */
+    width: 100%;
+    max-width: 48rem;
+    /* Approx 768px, similar to Claude/ChatGPT width */
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+    padding-bottom: 9rem;
+    /* Space for fixed/floating input */
 }
 
 .chat-empty {
@@ -13,6 +33,7 @@
     height: 100%;
     text-align: center;
     color: var(--text-secondary);
+    padding: var(--spacing-xl);
 }
 
 .chat-empty h2 {
@@ -27,25 +48,18 @@
     direction: rtl;
 }
 
-.messages-container {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
-}
-
 .typing-indicator {
     display: flex;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-md) var(--spacing-lg);
-    background-color: var(--ai-bubble);
-    border-radius: var(--radius-lg);
-    width: fit-content;
-    margin-bottom: var(--spacing-md);
+    gap: 4px;
+    padding: var(--spacing-sm) 0;
+    margin-right: 3rem;
+    /* Align with content, skipping avatar space */
+    direction: rtl;
 }
 
 .typing-dot {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     background-color: var(--text-secondary);
     border-radius: 50%;
     animation: typing 1.4s infinite;
@@ -65,17 +79,18 @@
     60%,
     100% {
         transform: translateY(0);
-        opacity: 0.7;
+        opacity: 0.5;
     }
 
     30% {
-        transform: translateY(-10px);
+        transform: translateY(-6px);
         opacity: 1;
     }
 }
 
 @media (max-width: 768px) {
-    .chat-area {
+    .messages-container {
         padding: var(--spacing-md);
+        padding-bottom: 8rem;
     }
 }

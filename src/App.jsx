@@ -25,7 +25,7 @@ const PublicRoute = ({ children }) => {
 };
 
 function App() {
-  const { theme, initializeTheme } = useThemeStore();
+  const { theme, initializeTheme, userBubbleColor } = useThemeStore();
 
   useEffect(() => {
     initializeTheme();
@@ -34,6 +34,21 @@ function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  // Apply custom user bubble color
+  useEffect(() => {
+    if (userBubbleColor) {
+      document.documentElement.style.setProperty('--user-bubble', userBubbleColor);
+      // We also update the light/dark specific ones to override them if needed, 
+      // or we can rely on specific selectors. 
+      // The simplest way to override the theme defaults is setting the variable on the element directly 
+      // because inline styles have high specificity, effectively overriding the class/attribute based css variables 
+      // if they are defined on :root or [data-theme].
+      // However, to be safe, we update the specific variable used in CSS.
+      // In globals.css: --user-bubble: var(--user-bubble-light/dark);
+      // So we need to override --user-bubble directly.
+    }
+  }, [userBubbleColor]);
 
   return (
     <Router>

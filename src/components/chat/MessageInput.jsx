@@ -1,6 +1,5 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { FaPaperPlane } from 'react-icons/fa';
-import { Button } from '../common/Button';
 import './MessageInput.css';
 
 export const MessageInput = ({ onSend, disabled = false, placeholder = 'اكتب رسالتك هنا...' }) => {
@@ -23,23 +22,26 @@ export const MessageInput = ({ onSend, disabled = false, placeholder = 'اكتب
 
     return (
         <form className="message-input-container" onSubmit={handleSubmit}>
-            <textarea
-                className="message-input"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                onKeyPress={handleKeyPress}
-                placeholder={placeholder}
-                disabled={disabled}
-                rows={1}
-            />
-            <Button
-                type="submit"
-                variant="primary"
-                disabled={disabled || !message.trim()}
-                className="send-button"
-            >
-                <FaPaperPlane />
-            </Button>
+            <div className="message-input-wrapper">
+                <textarea
+                    className="message-input"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    onKeyPress={handleKeyPress}
+                    placeholder={placeholder}
+                    disabled={disabled}
+                    rows={1}
+                    style={{ height: 'auto', minHeight: '24px' }}
+                // Auto-resize could be added here
+                />
+                <button
+                    type="submit"
+                    className="send-button"
+                    disabled={disabled || !message.trim()}
+                >
+                    <FaPaperPlane size={14} />
+                </button>
+            </div>
         </form>
     );
 };
