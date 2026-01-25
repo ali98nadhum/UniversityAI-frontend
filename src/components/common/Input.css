@@ -11,6 +11,43 @@
     color: var(--text-primary);
 }
 
+.input-field-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Adjust input padding to make room for the icon */
+/* Arabic (RTL) - Icon usually on the left */
+.input-password {
+    padding-left: 2.5rem;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 1.1rem;
+    transition: color var(--transition-fast);
+}
+
+.password-toggle-btn:hover {
+    color: var(--text-primary);
+}
+
+.input-invalid {
+    border-color: #ef4444 !important;
+}
+
 .input-error {
     font-size: var(--text-sm);
     color: #ef4444;

@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useAuthStore } from './store/authStore';
 import { useThemeStore } from './store/themeStore';
 import { Toast } from './components/common/Toast';
+import { ThemeToggle } from './components/common/ThemeToggle';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
@@ -37,6 +38,7 @@ function App() {
   return (
     <Router>
       <Toast />
+      <ThemeToggle />
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={<PublicRoute><LandingPage /></PublicRoute>} />

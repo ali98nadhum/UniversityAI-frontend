@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { API_BASE_URL, STORAGE_KEYS } from '../utils/constants';
+import { API_BASE_URL, STORAGE_KEYS, API_ENDPOINTS } from '../utils/constants';
 
 // Create axios instance
 const axiosInstance = axios.create({
@@ -28,10 +28,16 @@ axiosInstance.interceptors.response.use(
     (response) => response,
     (error) => {
         if (error.response?.status === 401) {
-            // Token expired or invalid
-            localStorage.removeItem(STORAGE_KEYS.AUTH_TOKEN);
-            localStorage.removeItem(STORAGE_KEYS.USER_DATA);
-            window.location.href = '/login';
+            // Check if the error is from the login endpoint
+            // We shouldn't redirect to login if we are already trying to login
+            const isLoginRequest = error.config?.url?.includes(API_ENDPOINTS.STUDENT_LOGIN);
+
+            if (!isLoginRequest) {
+                // Token expired or invalid
+                localStorage.removeItem(STORAGE_KEYS.AUTH_TOKEN);
+                localStorage.removeItem(STORAGE_KEYS.USER_DATA);
+                window.location.href = '/login';
+            }
         }
         return Promise.reject(error);
     }
