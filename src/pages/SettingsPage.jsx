@@ -72,7 +72,11 @@ export const SettingsPage = () => {
         setIsLoading(true);
         try {
             const data = await profileAPI.updateProfile(formData);
-            updateUser(data.user);
+            // Exclude avatar from the update to prevent overwriting it with null/invalid data from backend
+            // since this endpoint is for text updates only.
+            const { avatar, ...userWithoutAvatar } = data.user;
+            updateUser(userWithoutAvatar);
+
             showToast('تم تحديث البيانات بنجاح', 'success');
         } catch (error) {
             showToast(error.response?.data?.error || 'فشل تحديث البيانات', 'error');

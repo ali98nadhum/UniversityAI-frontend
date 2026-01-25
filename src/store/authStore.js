@@ -69,9 +69,19 @@ export const useAuthStore = create(
 
             // Update user data
             updateUser: (userData) => {
-                set((state) => ({
-                    user: { ...state.user, ...userData }
-                }));
+                set((state) => {
+                    // Check if new data has avatar, if not (or if null), keep the old one
+                    // This prevents avatar disappearing when updating other profile info
+                    const newAvatar = userData.avatar || state.user?.avatar;
+
+                    return {
+                        user: {
+                            ...state.user,
+                            ...userData,
+                            avatar: newAvatar
+                        }
+                    };
+                });
             },
 
             // Logout
