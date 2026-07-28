@@ -11,8 +11,8 @@ export const LoginPage = () => {
     const navigate = useNavigate();
     const { loginStudent, isLoading } = useAuthStore();
     const [formData, setFormData] = useState({
-        universityId: '',
-        password: '',
+        universityId: '49030840304',
+        password: '10002000',
     });
     const [errors, setErrors] = useState({});
 
@@ -23,7 +23,7 @@ export const LoginPage = () => {
 
     const validate = () => {
         const newErrors = {};
-        if (!formData.universityId) newErrors.universityId = 'رقم الجامعة مطلوب';
+        if (!formData.universityId) newErrors.universityId = 'الرقم الجامعي مطلوب';
         if (!formData.password) newErrors.password = 'كلمة المرور مطلوبة';
         return newErrors;
     };
@@ -53,15 +53,15 @@ export const LoginPage = () => {
                 <div className="auth-header">
                     <img src="/logo.png" alt="University Logo" className="auth-logo" />
                     <h1 className="auth-title">تسجيل دخول الطلاب</h1>
-                    <p className="auth-subtitle">سجل دخولك باستخدام رقم الجامعة وكلمة المرور</p>
+                    <p className="auth-subtitle">سجل دخولك باستخدام الرقم الجامعي وكلمة المرور</p>
                 </div>
 
                 <form className="auth-form" onSubmit={handleSubmit}>
                     <Input
-                        label="رقم الجامعة"
+                        label="الرقم الجامعي"
                         name="universityId"
                         type="text"
-                        placeholder="أدخل رقم الجامعة"
+                        placeholder="أدخل الرقم الجامعي"
                         value={formData.universityId}
                         onChange={handleChange}
                         error={errors.universityId}

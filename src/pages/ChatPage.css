@@ -17,6 +17,14 @@
     flex-shrink: 0;
     overflow: hidden;
     border-left: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-sidebar.open {
+    width: 300px;
+    transform: translateX(0);
 }
 
 .chat-sidebar.closed {

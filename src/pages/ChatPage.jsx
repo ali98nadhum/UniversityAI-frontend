@@ -14,7 +14,7 @@ import './ChatPage.css';
 export const ChatPage = () => {
     const { user } = useAuthStore();
     const { sendMessage, isSending, clearMessages } = useChatStore();
-    const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [sidebarOpen, setSidebarOpen] = useState(window.innerWidth > 768);
 
     useEffect(() => {
         // Clear messages for guests on mount

@@ -21,7 +21,7 @@ export const LandingPage = () => {
                     </div>
                     <h1 className="landing-title">مرحباً بك في مساعد جامعه <span className='colge-name'>التراث</span> الذكي</h1>
                     <p className="landing-subtitle">
-                       بوابت نحو العالميه
+                       بوابتك نحو العالميه
                     </p>
                 </div>
 

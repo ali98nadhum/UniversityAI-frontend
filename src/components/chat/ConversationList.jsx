@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
-import { FaPlus, FaTrash } from 'react-icons/fa';
+import { FaPlus, FaTimes } from 'react-icons/fa';
 import { useAuthStore } from '../../store/authStore';
 import { useChatStore } from '../../store/chatStore';
 import { USER_ROLES } from '../../utils/constants';
-import { Button } from '../common/Button';
 import { showToast } from '../common/Toast';
 import './ConversationList.css';
 
@@ -26,7 +25,7 @@ export const ConversationList = () => {
     }, [user]);
 
     const handleNewConversation = async () => {
-        const result = await createConversation('محادثة جديدة');
+        const result = await createConversation();
         if (!result.success) {
             showToast(result.error, 'error');
         }
@@ -45,19 +44,23 @@ export const ConversationList = () => {
     };
 
     if (user?.role !== USER_ROLES.STUDENT) {
-        return null;
+        return (
+            <div className="conversation-sidebar">
+                <div className="conversations-list">
+                    <div className="conversations-empty">ليس لديك محادثات محفوظة</div>
+                </div>
+                <div className="conversation-footer">
+                    <button className="new-chat-btn" onClick={handleNewConversation}>
+                        <FaPlus /> محادثة جديدة
+                    </button>
+                </div>
+            </div>
+        );
     }
 
     return (
-        <div className="conversation-list">
-            <div className="conversation-header">
-                <h3>المحادثات</h3>
-                <Button onClick={handleNewConversation} variant="primary" className="new-conversation-btn">
-                    <FaPlus /> جديد
-                </Button>
-            </div>
-
-            <div className="conversations">
+        <div className="conversation-sidebar">
+            <div className="conversations-list">
                 {isLoading ? (
                     <div className="conversations-loading">جاري التحميل...</div>
                 ) : conversations.length === 0 ? (
@@ -66,27 +69,26 @@ export const ConversationList = () => {
                     conversations.map((conversation) => (
                         <div
                             key={conversation.id}
-                            className={`conversation-item ${currentConversation?.id === conversation.id ? 'active' : ''
-                                }`}
+                            className={`conversation-item ${currentConversation?.id === conversation.id ? 'active' : ''}`}
                             onClick={() => setCurrentConversation(conversation)}
                         >
-                            <div className="conversation-info">
-                                <h4 className="conversation-title">{conversation.title}</h4>
-                                <p className="conversation-meta">
-                                    {conversation._count?.messages || 0} رسالة
-                                    {conversation.updatedAt && ` • ${new Date(conversation.updatedAt).toLocaleDateString('ar-SA', { month: 'short', day: 'numeric' })}`}
-                                </p>
-                            </div>
+                            <span className="conversation-title">{conversation.title}</span>
                             <button
-                                className="delete-conversation-btn"
+                                className="delete-btn"
                                 onClick={(e) => handleDeleteConversation(e, conversation.id)}
                                 title="حذف المحادثة"
                             >
-                                <FaTrash />
+                                <FaTimes />
                             </button>
                         </div>
                     ))
                 )}
+            </div>
+
+            <div className="conversation-footer">
+                <button className="new-chat-btn" onClick={handleNewConversation}>
+                    <FaPlus /> محادثة جديدة
+                </button>
             </div>
         </div>
     );

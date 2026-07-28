@@ -35,4 +35,13 @@ export const chatAPI = {
         );
         return response.data;
     },
+
+    // Update conversation
+    updateConversation: async (conversationId, data) => {
+        const response = await axiosInstance.put(
+            API_ENDPOINTS.UPDATE_CONVERSATION?.(conversationId) || `/conversations/${conversationId}`,
+            data
+        );
+        return response.data;
+    },
 };

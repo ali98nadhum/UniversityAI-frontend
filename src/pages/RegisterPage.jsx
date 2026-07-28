@@ -105,6 +105,9 @@ export const RegisterPage = () => {
                             <option value="علوم الأدلة الجنائية">علوم الأدلة الجنائية</option>
                             <option value="الأمن السيبراني">الأمن السيبراني</option>
                             <option value="هندسة تقنيات الحاسوب">هندسة تقنيات الحاسوب</option>
+                            <option value="هندسة تكرير النفط و الغاز">هندسة تكرير النفط و الغاز</option>
+                            <option value="هندسة الطب الحياتي">هندسة الطب الحياتي</option>
+                            <option value="هندسة الطائرات">هندسة الطائرات</option>
                         </select>
                     </div>
 
@@ -166,3 +169,6 @@ export const RegisterPage = () => {
         </div>
     );
 };
+
+
+

@@ -25,9 +25,10 @@ export const useChatStore = create((set, get) => ({
     },
 
     // Create new conversation
-    createConversation: async (title) => {
+    createConversation: async () => {
         try {
-            const data = await chatAPI.createConversation({ title });
+            // Use temporary title, it will be updated dynamically
+            const data = await chatAPI.createConversation({ title: 'محادثة جديدة' });
             set((state) => ({
                 conversations: [data.conversation, ...state.conversations],
                 currentConversation: data.conversation,
@@ -38,6 +39,26 @@ export const useChatStore = create((set, get) => ({
             return {
                 success: false,
                 error: error.response?.data?.error || 'فشل إنشاء محادثة جديدة'
+            };
+        }
+    },
+
+    // Update conversation title dynamically
+    updateConversationTitle: async (conversationId, title) => {
+        try {
+            set((state) => ({
+                conversations: state.conversations.map(c =>
+                    c.id === conversationId ? { ...c, title } : c
+                ),
+                currentConversation: state.currentConversation?.id === conversationId
+                    ? { ...state.currentConversation, title }
+                    : state.currentConversation,
+            }));
+            return { success: true };
+        } catch (error) {
+            return {
+                success: false,
+                error: error.response?.data?.error || 'فشل تحديث عنوان المحادثة'
             };
         }
     },
@@ -73,12 +94,28 @@ export const useChatStore = create((set, get) => ({
         }));
 
         try {
+            const currentConv = get().currentConversation;
             const data = await chatAPI.sendMessage({
                 message,
-                conversationId: conversationId || get().currentConversation?.id
+                conversationId: conversationId || currentConv?.id
             });
 
-            // Update messages with actual response
+            // Generate dynamic title from first message if needed
+            let updatedConversation = data.conversation || currentConv;
+            if (updatedConversation && (!updatedConversation.title || updatedConversation.title === 'محادثة جديدة')) {
+                const titlePreview = message.substring(0, 50).trim();
+                updatedConversation = { ...updatedConversation, title: titlePreview };
+                
+                // Try to update on backend
+                try {
+                    await chatAPI.updateConversation(updatedConversation.id, { title: titlePreview });
+                } catch (e) {
+                    // Continue even if update fails
+                    console.log('Title update request sent (optional)');
+                }
+            }
+
+            // Update messages and conversation with actual response
             set((state) => {
                 const filteredMessages = state.messages.filter(msg => msg.id !== tempUserMessage.id);
                 return {
@@ -89,16 +126,16 @@ export const useChatStore = create((set, get) => ({
                     ],
                     isSending: false,
                     rateLimit: data.rateLimit || null,
-                    currentConversation: data.conversation || state.currentConversation,
+                    currentConversation: updatedConversation,
                 };
             });
 
-            // Update conversation in list if new
-            if (data.conversation && !conversationId) {
-                set((state) => ({
-                    conversations: [data.conversation, ...state.conversations],
-                }));
-            }
+            // Update conversation in list
+            set((state) => ({
+                conversations: state.conversations.map(c =>
+                    c.id === updatedConversation.id ? updatedConversation : c
+                ),
+            }));
 
             return { success: true, data };
         } catch (error) {

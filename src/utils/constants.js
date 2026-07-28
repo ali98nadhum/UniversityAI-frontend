@@ -13,6 +13,7 @@ export const API_ENDPOINTS = {
   GET_CONVERSATIONS: '/api/v1/client/chat/conversations',
   GET_CONVERSATION_MESSAGES: (conversationId) => `/api/v1/client/chat/conversations/${conversationId}/messages`,
   DELETE_CONVERSATION: (conversationId) => `/api/v1/client/chat/conversations/${conversationId}`,
+  UPDATE_CONVERSATION: (conversationId) => `/api/v1/client/chat/conversations/${conversationId}`,
   
   // Profile endpoints
   GET_PROFILE: '/api/v1/client/profile',
